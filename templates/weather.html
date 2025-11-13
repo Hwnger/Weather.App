@@ -2,21 +2,52 @@
 <html lang="vi">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{title}}</title>
-    <link href="{{ url_for('static', filename='styles/styles.css')}}" rel="stylesheet" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ title }} - Dự báo thời tiết</title>
+  <link href="{{ url_for('static', filename='styles/styles.css') }}" rel="stylesheet" />
 </head>
 
 <body>
-    <h1>{{title}}</h1>
-    <p>{{ status }}, {{ temp }}&deg;C</p>
-    <p>Cảm giác như {{ feels_like }}&deg;C</p>
+  <div class="main-container">
+    <!-- Cột trái: thời tiết hiện tại -->
+    <div class="current-weather">
+      <div class="border_box">
+        <h1>{{ title }}</h1>
+        <div class="weather-icon">{{ weather_icon }}</div>
+        <p class="weather-status">{{ status }}</p>
+        <p>Nhiệt độ: {{ temp }}&deg;C</p>
+        <p>Cảm giác như: {{ feels_like }}&deg;C</p>
 
-    <form action="/weather">
-        <input type="text" name="city" id="city" placeholder="Nhập tên thành phố" />
-        <button type="submit">Tìm kiếm</button>
-    </form>
+        <form action="/weather" class="typing-place">
+          <input type="text" name="city" id="city" placeholder="Nhập tên thành phố..." />
+          <button type="submit">Tìm kiếm</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Cột phải: dự báo 24h có thanh cuộn ngang -->
+    {% if hourly_forecast %}
+    <div class="forecast">
+      <h2>Dự báo 24 giờ tới</h2>
+      <div class="forecast-scroll">
+        <div class="forecast-row">
+          {% for hour in hourly_forecast %}
+          <div class="forecast-item">
+            <p class="forecast-time">{{ hour.time }}</p>
+            <p class="forecast-icon">{{ hour.icon }}</p>
+            <p class="forecast-temp">{{ hour.temp }}&deg;C</p>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+
+  <footer>
+    © 2025 Dự báo thời tiết - Powered by OpenWeather API
+  </footer>
 </body>
 
 </html>
